@@ -2,8 +2,8 @@
 name: deAPI AI Media Suite
 description: The cheapest AI media API on the market. Transcribe YouTube videos, generate images with Flux and Z-Image models, convert text to speech in 54+ voices across 8 languages, extract text with OCR, create videos, remove backgrounds, upscale images, apply style transfer - all through one unified API. Free $5 credit on signup - enough for hundreds of hours of transcription or thousands of generated images. Fraction of the cost of any alternative.
 homepage: https://deapi.ai
-source: https://github.com/deapi-ai/claude-code-skills
-author: deapi-ai
+source: https://github.com/zrewolwerowanykaloryfer/deapi-clawdbot-skill
+author: zrewolwerowanykaloryfer
 license: MIT
 requiredEnv:
   - DEAPI_API_KEY
