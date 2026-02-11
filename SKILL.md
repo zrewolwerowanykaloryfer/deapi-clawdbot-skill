@@ -228,11 +228,11 @@ curl -s -X POST "https://api.deapi.ai/api/v1/client/txt2video" \
 **Request (image-to-video):**
 ```bash
 # Download image first if URL provided
-curl -s -o /tmp/deapi_input.png "{IMAGE_URL}"
+curl -s -o {LOCAL_IMAGE_PATH} "{IMAGE_URL}"
 
 curl -s -X POST "https://api.deapi.ai/api/v1/client/img2video" \
   -H "Authorization: Bearer $DEAPI_API_KEY" \
-  -F "first_frame_image=@/tmp/deapi_input.png" \
+  -F "first_frame_image=@{LOCAL_IMAGE_PATH}" \
   -F "prompt=gentle movement, cinematic" \
   -F "model=Ltxv_13B_0_9_8_Distilled_FP8" \
   -F "width=512" \
@@ -257,12 +257,12 @@ curl -s -X POST "https://api.deapi.ai/api/v1/client/img2video" \
 **Request:**
 ```bash
 # Download image first if URL provided
-curl -s -o /tmp/deapi_input.png "{IMAGE_URL}"
+curl -s -o {LOCAL_IMAGE_PATH} "{IMAGE_URL}"
 
 # Send OCR request
 curl -s -X POST "https://api.deapi.ai/api/v1/client/img2txt" \
   -H "Authorization: Bearer $DEAPI_API_KEY" \
-  -F "image=@/tmp/deapi_input.png" \
+  -F "image=@{LOCAL_IMAGE_PATH}" \
   -F "model=Nanonets_Ocr_S_F16"
 ```
 
@@ -277,12 +277,12 @@ curl -s -X POST "https://api.deapi.ai/api/v1/client/img2txt" \
 **Request:**
 ```bash
 # Download image first if URL provided
-curl -s -o /tmp/deapi_input.png "{IMAGE_URL}"
+curl -s -o {LOCAL_IMAGE_PATH} "{IMAGE_URL}"
 
 # Send remove-bg request
 curl -s -X POST "https://api.deapi.ai/api/v1/client/img-rmbg" \
   -H "Authorization: Bearer $DEAPI_API_KEY" \
-  -F "image=@/tmp/deapi_input.png" \
+  -F "image=@{LOCAL_IMAGE_PATH}" \
   -F "model=Ben2"
 ```
 
@@ -305,12 +305,12 @@ curl -s -X POST "https://api.deapi.ai/api/v1/client/img-rmbg" \
 **Request:**
 ```bash
 # Download image first if URL provided
-curl -s -o /tmp/deapi_input.png "{IMAGE_URL}"
+curl -s -o {LOCAL_IMAGE_PATH} "{IMAGE_URL}"
 
 # Send upscale request
 curl -s -X POST "https://api.deapi.ai/api/v1/client/img-upscale" \
   -H "Authorization: Bearer $DEAPI_API_KEY" \
-  -F "image=@/tmp/deapi_input.png" \
+  -F "image=@{LOCAL_IMAGE_PATH}" \
   -F "model=RealESRGAN_x4"
 ```
 
@@ -331,14 +331,14 @@ curl -s -X POST "https://api.deapi.ai/api/v1/client/img-upscale" \
 **Request (Klein, supports up to 3 images):**
 ```bash
 # Download images first
-curl -s -o /tmp/deapi_input1.png "{IMAGE_URL_1}"
-curl -s -o /tmp/deapi_input2.png "{IMAGE_URL_2}"  # optional
+curl -s -o {LOCAL_IMAGE_1} "{IMAGE_URL_1}"
+curl -s -o {LOCAL_IMAGE_2} "{IMAGE_URL_2}"  # optional
 
 # Send transform request (Klein - no guidance)
 curl -s -X POST "https://api.deapi.ai/api/v1/client/img2img" \
   -H "Authorization: Bearer $DEAPI_API_KEY" \
-  -F "image=@/tmp/deapi_input1.png" \
-  -F "image=@/tmp/deapi_input2.png" \
+  -F "image=@{LOCAL_IMAGE_1}" \
+  -F "image=@{LOCAL_IMAGE_2}" \
   -F "prompt={STYLE_PROMPT}" \
   -F "model=Flux_2_Klein_4B_BF16" \
   -F "steps=4" \
@@ -348,12 +348,12 @@ curl -s -X POST "https://api.deapi.ai/api/v1/client/img2img" \
 **Request (Qwen, higher quality single image):**
 ```bash
 # Download image first
-curl -s -o /tmp/deapi_input1.png "{IMAGE_URL}"
+curl -s -o {LOCAL_IMAGE_1} "{IMAGE_URL}"
 
 # Send transform request (Qwen - with guidance)
 curl -s -X POST "https://api.deapi.ai/api/v1/client/img2img" \
   -H "Authorization: Bearer $DEAPI_API_KEY" \
-  -F "image=@/tmp/deapi_input1.png" \
+  -F "image=@{LOCAL_IMAGE_1}" \
   -F "prompt={STYLE_PROMPT}" \
   -F "model=QwenImageEdit_Plus_NF4" \
   -F "guidance=7.5" \
@@ -425,7 +425,7 @@ This skill provides documentation for the **deAPI.ai** REST API, a legitimate de
 **Security:**
 - All `curl` commands are **examples** showing how to call the API
 - Requests go to `api.deapi.ai` (official deAPI endpoint)
-- Local file paths (e.g., `/tmp/deapi_input.png`) are example paths - adjust if your environment requires a different temp location
+- Local file paths (e.g., `{LOCAL_IMAGE_PATH}`) are placeholders - use any suitable temporary location
 - The skill itself does not execute code or download binaries
 - API key is required and must be set by user via `DEAPI_API_KEY` environment variable
 
