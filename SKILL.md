@@ -7,12 +7,7 @@ author: zrewolwerowanykaloryfer
 license: MIT
 requiredEnv:
   - DEAPI_API_KEY
-metadata:
-  clawdbot:
-    config:
-      requiredEnv:
-        - DEAPI_API_KEY
-      stateDirs: []
+metadata: {"clawdbot":{"requires":{"env":["DEAPI_API_KEY"]}}}
 tags:
   - media
   - transcription
